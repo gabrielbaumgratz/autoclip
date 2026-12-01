@@ -1,0 +1,14 @@
+[
+  {
+    "nome": "Meu Canal",
+    "cor": "#ff7a00",
+    "fundo": "#0B0E14",
+    "camera_pos": "auto",
+    "idioma": "pt",
+    "fontes": [
+      "https://www.youtube.com/@SEU_CANAL/videos",
+      "https://www.twitch.tv/SEU_CANAL/videos?filter=archives"
+    ],
+    "ativo": false
+  }
+]

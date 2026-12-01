@@ -1,0 +1,9 @@
+*.sh text eol=lf
+*.py text eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.mp4 binary
+*.gif binary
+*.png binary
+*.ttf binary
+*.onnx binary

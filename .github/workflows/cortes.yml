@@ -1,0 +1,92 @@
+# Roda o AutoClip nos servidores do GitHub / runs AutoClip on GitHub's servers.
+# Aba Actions > cortes > Run workflow. Para agendar, descomente "schedule".
+# Actions tab > cortes > Run workflow. Uncomment "schedule" to run on a timer.
+name: cortes
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Link do vídeo / video link (vazio = rodada automática, empty = auto)'
+        required: false
+      canal:
+        description: 'Nome do canal no canais.json / channel name'
+        required: false
+      inicio:
+        description: 'Segundo de início / start second (vazio = automático)'
+        required: false
+  # schedule:
+  #   - cron: '0 12,21 * * *'   # horários em UTC / times in UTC
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cortes
+  cancel-in-progress: false
+
+jobs:
+  cortar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: denoland/setup-deno@v2   # o yt-dlp precisa de um runtime JS / yt-dlp needs a JS runtime
+        with:
+          deno-version: v2.x
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Ferramentas / tools
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q -U -r requirements.txt
+
+      - name: Lista do que já foi cortado / already-clipped list
+        uses: actions/cache@v4
+        with:
+          path: saida/fila.json
+          key: fila-${{ github.run_id }}
+          restore-keys: fila-
+
+      - name: Cookies do YouTube (opcional, optional)
+        env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
+        run: |
+          if [ -n "$YT_COOKIES" ]; then
+            mkdir -p ~/.config/yt-dlp
+            printf '%s' "$YT_COOKIES" > "$RUNNER_TEMP/cookies.txt"
+            echo "--cookies $RUNNER_TEMP/cookies.txt" > ~/.config/yt-dlp/config
+          fi
+
+      - name: Cortar / clip
+        env:
+          URL: ${{ inputs.url }}
+          CANAL: ${{ inputs.canal }}
+          INICIO: ${{ inputs.inicio }}
+        run: |
+          if [ -n "$URL" ]; then
+            python clipper.py "$URL" --canal "$CANAL" ${INICIO:+--inicio "$INICIO"}
+          else
+            python clipper.py --auto
+          fi
+
+      # Em repositório público, qualquer pessoa logada no GitHub consegue baixar o artefato pela página da execução.
+      # In a public repository, any signed-in GitHub user can download the artifact from the run page.
+      - name: Guardar os cortes por 1 dia / keep clips for 1 day
+        uses: actions/upload-artifact@v4
+        with:
+          name: cortes
+          path: |
+            saida/**/final.mp4
+            saida/**/capa.jpg
+            saida/**/*.json
+          retention-days: 1
+          if-no-files-found: ignore

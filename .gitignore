@@ -1,0 +1,20 @@
+# chaves e cookies / keys and cookies
+.env
+.env.*
+!.env.example
+cookies*.txt
+
+# gerado / generated
+.venv/
+__pycache__/
+work/
+saida/
+media/
+*.mp4
+*.m4a
+*.webm
+*.ts
+vistos.json
+
+# demonstrações do README / README demos
+!docs/video/*.mp4
