@@ -3570,7 +3570,7 @@ def main():
     ap.add_argument("--sem-legenda", "--no-captions", action="store_true", help="corte sem legenda (mais rápido)")
     ap.add_argument("--inicio", type=int, metavar="SEG", help="pula a detecção e corta a partir deste segundo")
     ap.add_argument("--duracao", type=int, metavar="SEG", help="tamanho do acontecimento (padrão: 75 s com --inicio; sem --inicio o bot mede). Acima de 240 s (4 min) sai em partes")
-    ap.add_argument("--modo", choices=["auto", "gameplay", "noticia"], default="auto", help="força o modo de enquadramento")
+    ap.add_argument("--modo", choices=["auto", "gameplay", "noticia", "preencher"], default="auto", help="força o modo de enquadramento")
     ap.add_argument("--cam-pos", choices=["auto", "top-left", "top-right", "bottom-left", "bottom-right"], default="auto", help="canto da webcam")
     ap.add_argument("--auto", action="store_true")
     ap.add_argument("--live", metavar="CANAL", help="vigia a live ao vivo do canal (canais.json): espera começar, grava e corta os melhores momentos")

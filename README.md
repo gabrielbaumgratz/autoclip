@@ -76,7 +76,7 @@ Ou dê dois cliques em `autoclip.bat` e cole o link.
 |---|---|
 | `--inicio 600` | começa no segundo 600 |
 | `--duracao 90` | tamanho do corte em segundos (acima de 240 sai em partes) |
-| `--modo gameplay` ou `noticia` | força o enquadramento |
+| `--modo gameplay`, `noticia` ou `preencher` | força o enquadramento (`preencher` ocupa a tela toda) |
 | `--cam-pos top-left` | canto da webcam |
 | `--sem-legenda` | mais rápido, sem legenda |
 | `--auto` | corta um vídeo novo dos canais ativos |

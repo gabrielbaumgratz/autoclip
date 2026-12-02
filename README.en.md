@@ -76,7 +76,7 @@ Or double-click `autoclip.bat` and paste the link.
 |---|---|
 | `--inicio 600` | start at second 600 |
 | `--duracao 90` | clip length in seconds (over 240 is split into parts) |
-| `--modo gameplay` or `noticia` | force a layout |
+| `--modo gameplay`, `noticia` or `preencher` | force a layout (`preencher` fills the whole screen) |
 | `--cam-pos top-left` | webcam corner |
 | `--sem-legenda`, `--no-captions` | faster, no captions |
 | `--canal "Name"` | channel name shown on the video |
